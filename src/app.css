@@ -1,0 +1,135 @@
+/* src\app.css */
+@import 'tailwindcss';
+@utility container {
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+}
+
+@theme {
+    --color-primary: var(--color-sky-600);
+    --color-secondary: var(--color-slate-800);
+    --color-tertiary: var(--color-rose-800);
+    --text-xs: 0.875rem;
+    --text-xs--line-height: 1.25rem;
+    --text-sm: 1rem;
+    --text-sm--line-height: 1.25rem;
+    --text-base: 1.125rem;
+    --text-base--line-height: 1.375rem;
+    --text-lg: 1.25rem;
+    --text-lg--line-height: 1.625rem;
+    --text-xl: 1.75rem;
+    --text-xl--line-height: 2rem;
+    --text-2xl: 2rem;
+    --text-2xl--line-height: 2.625rem;
+    --text-3xl: 2.5rem;
+    --text-3xl--line-height: 2.75rem;
+    --text-4xl: 2.75rem;
+    --text-4xl--line-height: 3rem;
+    --text-5xl: 3rem;
+    --text-5xl--line-height: 3rem;
+    --text-6xl: 3.5rem;
+    --text-6xl--line-height: 3.5rem;
+    --text-7xl: 4rem;
+    --text-7xl--line-height: 4rem;
+}
+
+:root {
+    /*vytváří bugy spolu s gsap*/
+    scroll-behavior: smooth;
+}
+@media (min-width: 800px) {
+    :root {
+        font-size: 18px;
+    }
+}
+body {
+    @apply text-secondary;
+    font-family: Arial, Helvetica, Verdana, sans-serif;
+}
+
+/*
+ * Typografie
+ */
+h1 {
+    @apply mb-8 uppercase before:mr-2 before:font-medium before:text-gray-300 after:ml-2 after:font-medium after:text-gray-300 lg:before:content-['<'] lg:after:content-['/>'];
+}
+
+h1,
+h2,
+h3,
+h4 {
+    @apply text-primary;
+    span {
+        @apply text-slate-300/60;
+    }
+    &:hover {
+        @apply text-red-400 duration-500;
+    }
+}
+
+h1 {
+    @apply text-xl font-semibold text-nowrap lg:text-3xl;
+}
+
+h2 {
+    @apply text-2xl;
+}
+
+h3 {
+    @apply mb-4 text-xl;
+}
+
+*:not([class*='gap']) > p:has(+ p, + ul, ol) {
+    @apply mb-4;
+}
+
+a:not(.btn):not(header a):not(h3 a) {
+    @apply hover:text-primary underline decoration-2 underline-offset-6 transition-all duration-300 hover:no-underline;
+}
+
+/*
+ * Tlačítka
+ */
+.btn {
+    @apply bg-secondary hover:bg-primary inline-block rounded-4xl px-10 py-4 font-semibold text-white uppercase transition-transform duration-300 hover:!scale-102;
+    &.py-2 {
+        @apply py-2;
+    }
+}
+
+/*
+ * Sekce
+ */
+
+section:nth-child(2n + 2) {
+    @apply from-primary/10 bg-radial-[at_100%_50%] from-10% to-transparent to-70%;
+}
+
+section:nth-child(2n + 3) {
+    @apply from-primary/10 bg-radial-[at_-100%_50%] from-10% to-transparent to-70%;
+}
+
+/*
+ * Form
+ */
+input,
+textarea {
+    @apply rounded-2xl bg-gray-100 p-4;
+}
+
+/*
+ * Blog
+ */
+
+article:nth-child(2n + 1) {
+    transform: rotate(3deg);
+    > * {
+        transform: rotate(-3deg);
+    }
+}
+article:nth-child(2n + 2) {
+    transform: rotate(-3deg);
+    > * {
+        transform: rotate(3deg);
+    }
+}

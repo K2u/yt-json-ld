@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: svelte-cookie-scanner
+    env: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm run start
+    envVars:
+      - key: NODE_VERSION
+        value: 20
+      - key: PUPPETEER_SKIP_DOWNLOAD
+        value: false
